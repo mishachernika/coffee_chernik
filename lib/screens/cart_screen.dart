@@ -17,7 +17,9 @@ class _CartScreenState extends State<CartScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Кошик')),
       body: cart.items.isEmpty
-          ? const Center(child: Text('Кошик порожній', style: TextStyle(fontSize: 18)))
+          ? const Center(
+              child: Text('Кошик порожній', style: TextStyle(fontSize: 18)),
+            )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: cart.items.length,
@@ -42,8 +44,13 @@ class _CartScreenState extends State<CartScreen> {
                           child: Image.asset(item.product.image),
                         ),
                         title: Text(item.product.name),
-                        subtitle: Text('${item.quantity} × ${item.product.price} грн'),
-                        trailing: Text('${item.sum} грн', style: const TextStyle(fontWeight: FontWeight.bold)),
+                        subtitle: Text(
+                          '${item.quantity} × ${item.product.price} грн',
+                        ),
+                        trailing: Text(
+                          '${item.sum} грн',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ),
                   ),
@@ -63,14 +70,24 @@ class _CartScreenState extends State<CartScreen> {
                           style: textTheme.titleLarge,
                           children: [
                             const TextSpan(text: 'Разом: '),
-                            TextSpan(text: '${cart.total} грн', style: const TextStyle(fontWeight: FontWeight.bold)),
+                            TextSpan(
+                              text: '${cart.total} грн',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ],
                         ),
                       ),
                     ),
                     FilledButton(
                       onPressed: () async {
-                        await Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckoutScreen()));
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CheckoutScreen(),
+                          ),
+                        );
                         if (mounted) setState(() {});
                       },
                       child: const Text('Оформити'),

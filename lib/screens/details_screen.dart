@@ -18,7 +18,9 @@ class _DetailsScreenState extends State<DetailsScreen> {
   void _addToCart() {
     cart.add(widget.product, _quantity);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${widget.product.name} × $_quantity додано до кошика')),
+      SnackBar(
+        content: Text('${widget.product.name} × $_quantity додано до кошика'),
+      ),
     );
     Navigator.pop(context);
   }
@@ -36,7 +38,10 @@ class _DetailsScreenState extends State<DetailsScreen> {
             tag: 'product-${product.id}',
             child: Container(
               height: 220,
-              decoration: BoxDecoration(color: product.color, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(
+                color: product.color,
+                borderRadius: BorderRadius.circular(12),
+              ),
               padding: const EdgeInsets.all(20),
               child: Image.asset(product.image, fit: BoxFit.contain),
             ),
@@ -49,7 +54,10 @@ class _DetailsScreenState extends State<DetailsScreen> {
               style: textTheme.titleMedium,
               children: [
                 const TextSpan(text: 'Ціна: '),
-                TextSpan(text: '${product.price} грн', style: const TextStyle(fontWeight: FontWeight.bold)),
+                TextSpan(
+                  text: '${product.price} грн',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ],
             ),
           ),
@@ -64,12 +72,17 @@ class _DetailsScreenState extends State<DetailsScreen> {
                 children: [
                   IconButton.outlined(
                     tooltip: 'Зменшити кількість',
-                    onPressed: _quantity > 1 ? () => setState(() => _quantity--) : null,
+                    onPressed: _quantity > 1
+                        ? () => setState(() => _quantity--)
+                        : null,
                     icon: const Icon(Icons.remove),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text('$_quantity', style: const TextStyle(fontSize: 20)),
+                    child: Text(
+                      '$_quantity',
+                      style: const TextStyle(fontSize: 20),
+                    ),
                   ),
                   IconButton.outlined(
                     tooltip: 'Збільшити кількість',

@@ -114,41 +114,47 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: '${product.name}, ${product.price} гривень',
-        button: true,
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          child: InkWell(
-            onTap: onTap,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Hero(
-                    tag: 'product-${product.id}',
-                    child: Container(
-                      width: double.infinity,
-                      color: product.color,
-                      padding: const EdgeInsets.all(10),
-                      child: Image.asset(product.image, fit: BoxFit.contain),
+    label: '${product.name}, ${product.price} гривень',
+    button: true,
+    child: Card(
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Hero(
+                tag: 'product-${product.id}',
+                child: Container(
+                  width: double.infinity,
+                  color: product.color,
+                  padding: const EdgeInsets.all(10),
+                  child: Image.asset(product.image, fit: BoxFit.contain),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(product.name, style: const TextStyle(fontSize: 16)),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${product.price} грн',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(product.name, style: const TextStyle(fontSize: 16)),
-                      const SizedBox(height: 4),
-                      Text('${product.price} грн', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

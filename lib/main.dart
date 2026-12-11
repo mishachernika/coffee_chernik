@@ -9,13 +9,13 @@ class CoffeeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Кав’ярня «Зерно»',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6D4C41)),
-          useMaterial3: true,
-          cardTheme: const CardThemeData(margin: EdgeInsets.zero),
-        ),
-        home: const MenuScreen(),
-      );
+    title: 'Кав’ярня «Зерно»',
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6D4C41)),
+      useMaterial3: true,
+      cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+    ),
+    home: const MenuScreen(),
+  );
 }
