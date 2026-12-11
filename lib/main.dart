@@ -14,7 +14,20 @@ class CoffeeApp extends StatelessWidget {
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6D4C41)),
       useMaterial3: true,
-      cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+      scaffoldBackgroundColor: const Color(0xFFFFFBF8),
+      cardTheme: const CardThemeData(
+        margin: EdgeInsets.zero,
+        elevation: 1,
+        surfaceTintColor: Colors.white,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
     ),
     home: const MenuScreen(),
   );
