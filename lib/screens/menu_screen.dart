@@ -29,6 +29,8 @@ class _MenuScreenState extends State<MenuScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final wide = MediaQuery.sizeOf(context).width >= 600;
+    final landscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Кав’ярня «Зерно»'),
@@ -56,8 +58,8 @@ class _MenuScreenState extends State<MenuScreen> {
               children: [
                 Container(
                   width: double.infinity,
-                  margin: const EdgeInsets.all(16),
-                  padding: const EdgeInsets.all(20),
+                  margin: EdgeInsets.all(landscape ? 12 : 16),
+                  padding: EdgeInsets.all(landscape ? 12 : 20),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF6D4C41), Color(0xFFA66B49)],
@@ -75,30 +77,37 @@ class _MenuScreenState extends State<MenuScreen> {
                   ),
                   child: Row(
                     children: [
-                      const CircleAvatar(
-                        radius: 28,
+                      CircleAvatar(
+                        radius: landscape ? 22 : 28,
                         backgroundColor: Color(0x33FFFFFF),
                         child: Icon(
                           Icons.local_cafe_rounded,
                           color: Colors.white,
-                          size: 30,
+                          size: landscape ? 24 : 30,
                         ),
                       ),
-                      const SizedBox(width: 14),
+                      SizedBox(width: landscape ? 10 : 14),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Доброго дня!',
-                            style: textTheme.titleLarge?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style:
+                                (landscape
+                                        ? textTheme.titleMedium
+                                        : textTheme.titleLarge)
+                                    ?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                           ),
-                          const SizedBox(height: 4),
-                          const Text(
-                      'Chernik М. · ІПЗ-41',
-                            style: TextStyle(color: Color(0xFFFFEDE2)),
+                          SizedBox(height: landscape ? 2 : 4),
+                          Text(
+                            'Chernik М. · ІПЗ-41',
+                            style: TextStyle(
+                              color: const Color(0xFFFFEDE2),
+                              fontSize: landscape ? 13 : null,
+                            ),
                           ),
                         ],
                       ),
@@ -106,7 +115,9 @@ class _MenuScreenState extends State<MenuScreen> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: landscape ? 12 : 16,
+                  ),
                   child: Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -126,7 +137,7 @@ class _MenuScreenState extends State<MenuScreen> {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(landscape ? 12 : 16),
             sliver: SliverGrid(
               delegate: SliverChildBuilderDelegate(
                 (context, index) => ProductCard(
@@ -139,7 +150,9 @@ class _MenuScreenState extends State<MenuScreen> {
                 crossAxisCount: wide ? 3 : 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: wide ? 0.9 : 0.8,
+                // A short landscape card leaves room for its title and price
+                // above the bottom system bar while keeping three columns.
+                childAspectRatio: wide ? 1.9 : 0.8,
               ),
             ),
           ),
