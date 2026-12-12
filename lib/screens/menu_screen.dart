@@ -152,7 +152,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 crossAxisSpacing: 12,
                 // A short landscape card leaves room for its title and price
                 // above the bottom system bar while keeping three columns.
-                childAspectRatio: wide ? 1.9 : 0.8,
+                childAspectRatio: landscape ? 1.9 : 0.8,
               ),
             ),
           ),
