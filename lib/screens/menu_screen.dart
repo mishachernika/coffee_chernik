@@ -97,7 +97,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           ),
                           const SizedBox(height: 4),
                           const Text(
-                            'Chernik · ІПЗ-41',
+                      'Chernik М. · ІПЗ-41',
                             style: TextStyle(color: Color(0xFFFFEDE2)),
                           ),
                         ],
