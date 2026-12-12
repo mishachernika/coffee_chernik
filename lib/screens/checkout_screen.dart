@@ -15,12 +15,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool _done = false;
 
   void _submit() {
-    if (_formKey.currentState!.validate()) setState(() => _done = true);
+    final isValid = _formKey.currentState!.validate();
+    setState(() => _done = isValid);
   }
 
   String? _phoneValidator(String? value) {
     final phone = (value ?? '').replaceAll(RegExp(r'[\s()\-]'), '');
-    if (RegExp(r'^(\+?380|0)\d{9}$').hasMatch(phone)) return null;
+    if (RegExp(
+      r'^(?:\+?380|0)(?:39|50|63|66|67|68|73|91|92|93|95|96|97|98|99)\d{7}$',
+    ).hasMatch(phone)) {
+      return null;
+    }
     return 'Введіть, наприклад: 067 123 45 67';
   }
 
@@ -32,6 +37,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         constraints: const BoxConstraints(maxWidth: 640),
         child: Form(
           key: _formKey,
+          onChanged: () {
+            if (_done) setState(() => _done = false);
+          },
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -107,6 +115,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   onChanged: (value) => setState(() => _delivery = value),
                 ),
               ),
+              if (_delivery) ...[
+                const SizedBox(height: 16),
+                TextFormField(
+                  decoration: const InputDecoration(
+                    labelText: 'Адреса доставки',
+                    hintText: 'Вулиця, будинок',
+                    prefixIcon: Icon(Icons.location_on_outlined),
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Введіть адресу доставки'
+                      : null,
+                ),
+              ],
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: _submit,

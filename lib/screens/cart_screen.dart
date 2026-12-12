@@ -25,8 +25,17 @@ class _CartScreenState extends State<CartScreen> {
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: ListView.builder(
                   padding: const EdgeInsets.all(16),
-                  itemCount: cart.items.length,
+                  itemCount: cart.items.length + 1,
                   itemBuilder: (context, index) {
+                    if (index == cart.items.length) {
+                      return const Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text(
+                          '← Свайп ліворуч видаляє товар',
+                          textAlign: TextAlign.center,
+                        ),
+                      );
+                    }
                     final item = cart.items[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -36,7 +45,10 @@ class _CartScreenState extends State<CartScreen> {
                         background: Container(
                           alignment: Alignment.centerRight,
                           padding: const EdgeInsets.only(right: 24),
-                          color: Colors.red.shade100,
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade100,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                           child: const Icon(Icons.delete),
                         ),
                         onDismissed: (_) => setState(() => cart.remove(item)),
@@ -44,7 +56,10 @@ class _CartScreenState extends State<CartScreen> {
                           child: ListTile(
                             leading: CircleAvatar(
                               backgroundColor: item.product.color,
-                              child: Image.asset(item.product.image),
+                              child: Image.asset(
+                                item.product.image,
+                                excludeFromSemantics: true,
+                              ),
                             ),
                             title: Text(item.product.name),
                             subtitle: Text(
@@ -68,6 +83,7 @@ class _CartScreenState extends State<CartScreen> {
           ? null
           : SafeArea(
               child: Center(
+                heightFactor: 1,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 720),
                   child: Padding(
