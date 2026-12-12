@@ -19,6 +19,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
     cart.add(widget.product, _quantity);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        duration: const Duration(seconds: 6),
         content: Text('${widget.product.name} × $_quantity додано до кошика'),
       ),
     );
