@@ -20,13 +20,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   String? _phoneValidator(String? value) {
-    final phone = (value ?? '').replaceAll(RegExp(r'[\s()\-]'), '');
-    if (RegExp(
-      r'^(?:\+?380|0)(?:39|50|63|66|67|68|73|91|92|93|95|96|97|98|99)\d{7}$',
-    ).hasMatch(phone)) {
+    final phone = (value ?? '').trim();
+    if (RegExp(r'^\+380\d{9}$').hasMatch(phone)) {
       return null;
     }
-    return 'Введіть, наприклад: 067 123 45 67';
+    return 'Формат: +380XXXXXXXXX';
   }
 
   @override
@@ -43,42 +41,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF6D4C41), Color(0xFFA46E4D)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.coffee_maker_rounded,
-                      color: Colors.white,
-                      size: 32,
-                    ),
-                    SizedBox(height: 10),
-                    Text(
-                      'Майже готово!',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 23,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Залиш контакти — приготуємо замовлення.',
-                      style: TextStyle(color: Color(0xFFFFEDE2)),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
               TextFormField(
                 decoration: const InputDecoration(
                   labelText: 'Ім’я',
@@ -94,7 +56,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 keyboardType: TextInputType.phone,
                 decoration: const InputDecoration(
                   labelText: 'Телефон',
-                  hintText: '067 123 45 67',
+                  hintText: '+380671234567',
                   prefixIcon: Icon(Icons.phone_outlined),
                   border: OutlineInputBorder(),
                 ),
