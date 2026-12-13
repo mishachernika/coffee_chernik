@@ -4,7 +4,7 @@
 
 | Назва файлу | Що зафіксувати |
 | --- | --- |
-| `01_flutter_doctor.png` | ✓ Flutter, ✓ Android toolchain, ✓ Android Studio |
+| `01_flutter_doctor.png` | ✓ Flutter і ✓ Android toolchain (Android Studio підтверджено на наступному кадрі) |
 | `02_android_studio.png` | Відкритий проєкт і запущений емулятор |
 | `03_menu.png` | Меню з написом `Chernik, гр. ІПЗ-41` |
 | `04_details.png` | Деталі довільного товару |

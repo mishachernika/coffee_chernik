@@ -96,7 +96,11 @@ flutter test     → 2/2 tests passed
 
 ### Середовище розробки
 
-Для відтворення середовища використано Flutter SDK, Android Studio та Android Emulator. Перед здачею до цього розділу додаються **нові знімки лише відповідних вікон**: `01_flutter_doctor.png` і `02_android_studio.png`. Попередні технічні знімки навмисно не публікуються, оскільки вони містили сторонні вікна.
+Для розробки використано Flutter SDK, Android Studio та Android Emulator. У `flutter doctor` підтверджено готовність Flutter і Android toolchain; застосунок запущено на емуляторі Medium Phone API 37.0.
+
+| Flutter doctor | Android Studio та емулятор |
+|---|---|
+| ![Flutter doctor](screenshots/01_flutter_doctor.png) | ![Android Studio та емулятор](screenshots/02_android_studio.png) |
 
 ### Інтерфейс застосунку
 
@@ -116,11 +120,9 @@ flutter test     → 2/2 tests passed
 |---|---|
 | ![Помилки валідації](screenshots/09_validation.png) | ![Замовлення прийнято](screenshots/10_success.png) |
 
-| Альбомна орієнтація |
-|---|
-| ![Три колонки в landscape](screenshots/11_landscape.png) |
-
-> Знімок Flutter Inspector додається після створення чистого кадру лише з Android Studio. Це дозволяє не публікувати сторонні вікна або персональні дані.
+| Альбомна орієнтація | Flutter Inspector |
+|---|---|
+| ![Три колонки в landscape](screenshots/11_landscape.png) | ![Flutter Inspector](screenshots/12_inspector.png) |
 
 ---
 
